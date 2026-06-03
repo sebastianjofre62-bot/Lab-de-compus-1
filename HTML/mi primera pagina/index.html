@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tributo a Lionel Messi</title>
+<link rel="stylesheet" href="PRESENTACION.css">
+</head>
+<body>
+<header>
+<h1>Lionel Messi</h1>
+<p>Campeón del Mundo y Leyenda del Fútbol</p>
+</header>
+<main class="contenedor">
+<section class="perfil">
+<img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg" alt="Lionel Messi con la Copa del Mundo" class="imagen-messi">
+<div class="biografia">
+<h2>Breve Biografía</h2>
+<p>Lionel Andrés Messi, nacido en Rosario, Argentina, el 24 de junio de 1987, es un futbolista que juega como delantero o centrocampista. Es ampliamente reconocido como uno de los mejores jugadores de todos los tiempos.</p>
+<p>A lo largo de su increíble carrera, brilló en el FC Barcelona, el Paris Saint-Germain y el Inter Miami, pero su mayor logro llegó al conquistar la Copa Mundial de la FIFA en Qatar 2022 con la Selección Argentina.</p>
+</div>
+</section>
+<section class="logros">
+<h2>Palmarés Destacado</h2>
+<ul>
+<li>🏆 1x Copa del Mundo de la FIFA (2022)</li>
+<li>⚽ 8x Balones de Oro</li>
+<li>🏆 4x UEFA Champions League</li>
+<li>🏆 2x Copa América (2021, 2024)</li>
+<li>🥇 1x Medalla de Oro Olímpica (2008)</li>
+</ul>
+</section>
+</main>
+<footer>
+<p>Página creada por Sebastian Jofre.</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  // 1. SALUDO SEGÚN HORA DEL DÍA
+  const hora = new Date().getHours();
+  let saludo = "";
+  if (hora >= 6 && hora < 12)       saludo = "☀️ ¡Buenos días! Bienvenido al tributo de la leyenda";
+  else if (hora >= 12 && hora < 20) saludo = "⚽ ¡Buenas tardes! Bienvenido al tributo de la leyenda";
+  else                               saludo = "🌙 ¡Buenas noches! Bienvenido al tributo de la leyenda";
+
+  const subtitulo = document.querySelector("header p");
+  if (subtitulo) subtitulo.textContent = saludo;
+
+  // 2. ANIMACIÓN DE ENTRADA
+  const header   = document.querySelector("header");
+  const perfil   = document.querySelector(".perfil");
+  const logros   = document.querySelector(".logros");
+  const footerEl = document.querySelector("footer");
+
+  [header, perfil, logros, footerEl].forEach(el => {
+    if (!el) return;
+    el.style.opacity    = "0";
+    el.style.transform  = "translateY(30px)";
+    el.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+  });
+
+  const animar = (el, delay) => {
+    if (!el) return;
+    setTimeout(() => {
+      el.style.opacity   = "1";
+      el.style.transform = "translateY(0)";
+    }, delay);
+  };
+
+  animar(header,    100);
+  animar(perfil,    400);
+  animar(logros,    700);
+  animar(footerEl, 1000);
+
+  // 3. EFECTO HOVER EN LA IMAGEN
+  const imagenMessi = document.querySelector(".imagen-messi");
+  if (imagenMessi) {
+    imagenMessi.style.transition = "transform 0.4s ease, box-shadow 0.4s ease";
+    imagenMessi.addEventListener("mouseenter", () => {
+      imagenMessi.style.transform = "scale(1.07)";
+      imagenMessi.style.boxShadow = "0 0 20px rgba(67, 161, 213, 0.8)";
+    });
+    imagenMessi.addEventListener("mouseleave", () => {
+      imagenMessi.style.transform = "scale(1)";
+      imagenMessi.style.boxShadow = "none";
+    });
+  }
+
+  // 4. ANIMACIÓN DE LOS LOGROS AL HACER SCROLL
+  const items = document.querySelectorAll(".logros li");
+
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada, indice) => {
+      if (entrada.isIntersecting) {
+        setTimeout(() => {
+          entrada.target.style.opacity   = "1";
+          entrada.target.style.transform = "translateX(0)";
+        }, indice * 150);
+        observador.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  items.forEach(item => {
+    item.style.opacity    = "0";
+    item.style.transform  = "translateX(-40px)";
+    item.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+    observador.observe(item);
+  });
+
+  // 5. CONTADOR DE VISITAS
+  let visitas = parseInt(localStorage.getItem("visitas_messi") || "0") + 1;
+  localStorage.setItem("visitas_messi", visitas);
+
+  const contadorP = document.createElement("p");
+  contadorP.textContent = `👁️ Esta página fue visitada ${visitas} ${visitas === 1 ? "vez" : "veces"}`;
+  contadorP.style.cssText = `
+    text-align: center;
+    color: #aaa;
+    font-size: 0.85rem;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  `;
+  if (footerEl) footerEl.appendChild(contadorP);
+
+  // 6. BOTÓN VOLVER ARRIBA
+  const boton = document.createElement("button");
+  boton.textContent = "▲";
+  boton.title = "Volver al inicio";
+  boton.style.cssText = `
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #43A1D5;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    display: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    z-index: 1000;
+  `;
+  document.body.appendChild(boton);
+
+  window.addEventListener("scroll", () => {
+    boton.style.display = window.scrollY > 300 ? "block" : "none";
+  });
+
+  boton.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  boton.addEventListener("mouseenter", () => {
+    boton.style.backgroundColor = "#FFD700";
+    boton.style.transform = "scale(1.1)";
+  });
+  boton.addEventListener("mouseleave", () => {
+    boton.style.backgroundColor = "#43A1D5";
+    boton.style.transform = "scale(1)";
+  });
+
+});
+</script>
+
+</body>
+</html>
